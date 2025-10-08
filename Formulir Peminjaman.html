@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulir Peminjaman BMN</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn.primary {
+      background-color: #0078D7;
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background-color: #005fa3;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid #fff;
+      color: #fff;
+    }
+
+    .btn.ghost:hover {
+      background-color: #fff;
+      color: #203a43;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background-color: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    h2, h3 {
+      color: #fff;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 500;
+    }
+
+    input[type="text"], input[type="date"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      margin-top: 5px;
+    }
+
+    /* === STYLING TABEL === */
+    #tabel-container {
+      margin-top: 30px;
+      overflow-x: auto;
+    }
+
+    #tabel {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+      background-color: #ffffff;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+    }
+
+    #tabel thead {
+      background-color: #0f2027;
+      color: #ffffff;
+    }
+
+    #tabel th, #tabel td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+      color: #000;
+    }
+
+    #tabel tr:nth-child(even) {
+      background-color: #f5f7fa;
+    }
+
+    #tabel tr:hover {
+      background-color: #e1f5fe;
+      transition: 0.2s;
+    }
+
+    footer {
+      text-align: center;
+      margin: 30px 0;
+      color: #ddd;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Formulir Peminjaman BMN</h1>
+    <a href="peminjaman.html" class="btn ghost">Kembali</a>
+  </header>
+
+  <div class="container">
+    <h2>Isi Formulir Peminjaman</h2>
+
+    <label>Nama Pemohon</label>
+    <input type="text" id="nama">
+
+    <label>Tanggal Peminjaman</label>
+    <input type="date" id="tanggal">
+
+    <label>Jenis BMN</label>
+    <input type="text" id="jenis">
+
+    <label>Tempat Peminjaman BMN</label>
+    <input type="text" id="lokasi">
+
+    <br><br>
+    <button class="btn primary" onclick="simpanData()">Simpan</button>
+
+    <div id="tabel-container">
+      <h3>Daftar Peminjaman</h3>
+      <table id="tabel">
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Tanggal</th>
+            <th>Jenis</th>
+            <th>Lokasi</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Direktorat Metrologi
+  </footer>
+
+  <script>
+    function simpanData(){
+      const nama=document.getElementById('nama').value;
+      const tanggal=document.getElementById('tanggal').value;
+      const jenis=document.getElementById('jenis').value;
+      const lokasi=document.getElementById('lokasi').value;
+      if(!nama||!tanggal){alert("Nama dan tanggal wajib diisi!");return;}
+      const data=JSON.parse(localStorage.getItem('peminjaman')||'[]');
+      data.push({nama,tanggal,jenis,lokasi});
+      localStorage.setItem('peminjaman',JSON.stringify(data));
+      alert("Data tersimpan!");
+      tampilData();
+    }
+
+    function tampilData(){
+      const data=JSON.parse(localStorage.getItem('peminjaman')||'[]');
+      const tbody=document.querySelector('#tabel tbody');
+      tbody.innerHTML='';
+      data.forEach(d=>{
+        const tr=document.createElement('tr');
+        tr.innerHTML=`<td>${d.nama}</td><td>${d.tanggal}</td><td>${d.jenis}</td><td>${d.lokasi}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+
+    tampilData();
+  </script>
+</body>
+</html>
+```

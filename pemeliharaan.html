@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pemeliharaan BMN</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body onload="checkAuth()">
+<header>
+  <h1>Pemeliharaan BMN</h1>
+  <button class="btn ghost" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+  <!-- Menu Utama -->
+  <div class="card" id="menuUtama">
+    <h2>Menu Pemeliharaan BMN</h2>
+    <p>Pilih salah satu opsi di bawah ini:</p>
+    <button class="btn primary" onclick="bukaForm('formCatatan')">Catatan Pemeliharaan</button>
+    <button class="btn alt" onclick="bukaForm('formAduan')">Aduan BMN Rusak</button>
+    <button class="btn alt" onclick="bukaForm('formAnalisis')">Analisis BMN</button>
+  </div>
+
+  <!-- Form Catatan Pemeliharaan -->
+  <div class="card" id="formCatatan" style="display:none;">
+    <h2>Catatan Pemeliharaan</h2>
+    <label>Peran</label>
+    <select id="peran" style="width:100%;padding:8px;">
+      <option value="">-- Pilih Peran --</option>
+      <option value="Pegawai">Pegawai</option>
+      <option value="Kasubag TU">Kasubag TU</option>
+      <option value="Direktur">Direktur</option>
+    </select>
+    <label>Uraian Tindakan</label>
+    <textarea id="catatan" rows="4" style="width:100%;padding:8px;"></textarea>
+    <label>Tanggal Selesai</label>
+    <input type="date" id="tanggal" style="width:100%;padding:8px;">
+    <br>
+    <button class="btn primary" onclick="simpanPemeliharaan()">Simpan</button>
+    <button class="btn ghost" onclick="kembaliMenu()">Kembali</button>
+  </div>
+
+  <!-- Form Aduan BMN Rusak -->
+  <div class="card" id="formAduan" style="display:none;">
+    <h2>Aduan BMN Rusak</h2>
+    <label>Nama Lengkap</label>
+    <input type="text" id="namaAduan" placeholder="Masukkan nama lengkap" style="width:100%;padding:8px;">
+    <label>Alamat Lengkap Peminjam</label>
+    <textarea id="alamatAduan" rows="3" placeholder="Masukkan alamat lengkap" style="width:100%;padding:8px;"></textarea>
+    <label>Tanggal Peminjaman</label>
+    <input type="date" id="tglPinjam" style="width:100%;padding:8px;">
+    <label>Tanggal Aduan</label>
+    <input type="date" id="tglAduan" style="width:100%;padding:8px;">
+    <label>Jenis BMN</label>
+    <input type="text" id="jenisAduan" placeholder="Contoh: AC / Mobil / Komputer" style="width:100%;padding:8px;">
+    <label>Produksi Kerusakan</label>
+    <input type="text" id="kerusakan" placeholder="Contoh: AC tidak dingin" style="width:100%;padding:8px;">
+    <label>Lokasi BMN</label>
+    <input type="text" id="lokasiAduan" placeholder="Masukkan lokasi BMN" style="width:100%;padding:8px;">
+    <label>Foto Dokumentasi Bukti</label>
+    <input type="file" id="fotoBukti" accept="image/*" style="width:100%;padding:8px;">
+    <small style="opacity:0.6;">Jika ada</small>
+    <br><br>
+    <button class="btn primary" onclick="simpanAduan()">Simpan Aduan</button>
+    <button class="btn ghost" onclick="kembaliMenu()">Kembali</button>
+  </div>
+
+  <!-- Form Analisis BMN -->
+  <div class="card" id="formAnalisis" style="display:none;">
+    <h2>Analisis BMN yang Akan Dilakukan Pemeliharaan</h2>
+    <label>Nama BMN</label>
+    <input type="text" id="namaBMN" placeholder="Contoh: AC / Mobil / Komputer" style="width:100%;padding:8px;">
+    <label>Kode BMN</label>
+    <input type="text" id="kodeBMN" placeholder="Masukkan kode BMN (misal: BMN-001)" style="width:100%;padding:8px;">
+    <label>Jenis Pemeliharaan</label>
+    <input type="text" id="jenisPemeliharaan" placeholder="Contoh: Perawatan Rutin / Perbaikan Kerusakan" style="width:100%;padding:8px;">
+    <br>
+    <button class="btn primary" onclick="ajukanAnalisis()">Ajukan</button>
+    <button class="btn ghost" onclick="kembaliMenu()">Kembali</button>
+  </div>
+
+  <!-- Tabel Analisis BMN -->
+  <div class="card" id="tabelAnalisisCard">
+    <h3>Data Analisis BMN</h3>
+    <table id="tabelAnalisis" border="1" width="100%" cellspacing="0" cellpadding="6">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Kode BMN</th>
+          <th>Nama BMN</th>
+          <th>Jenis Pemeliharaan</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <!-- Riwayat Pemeliharaan -->
+  <div class="card" id="riwayatCard">
+    <h3>Riwayat Pemeliharaan</h3>
+    <table id="tabel2" border="1" width="100%" cellspacing="0" cellpadding="6">
+      <thead><tr><th>Peran</th><th>Catatan</th><th>Tanggal</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  © 2025 Direktorat Metrologi
+</footer>
+
+<script>
+function bukaForm(id){
+  document.getElementById('menuUtama').style.display='none';
+  document.getElementById('formCatatan').style.display='none';
+  document.getElementById('formAduan').style.display='none';
+  document.getElementById('formAnalisis').style.display='none';
+  document.getElementById(id).style.display='block';
+}
+
+function kembaliMenu(){
+  document.getElementById('formCatatan').style.display='none';
+  document.getElementById('formAduan').style.display='none';
+  document.getElementById('formAnalisis').style.display='none';
+  document.getElementById('menuUtama').style.display='block';
+}
+
+function simpanPemeliharaan(){
+  const peran=document.getElementById('peran').value;
+  const catatan=document.getElementById('catatan').value;
+  const tanggal=document.getElementById('tanggal').value;
+  if(!peran||!catatan){alert("Semua field wajib diisi!");return;}
+  const data=JSON.parse(localStorage.getItem('pemeliharaan')||'[]');
+  data.push({peran,catatan,tanggal});
+  localStorage.setItem('pemeliharaan',JSON.stringify(data));
+  tampilPemeliharaan();
+  alert("Data pemeliharaan tersimpan!");
+  kembaliMenu();
+}
+
+function tampilPemeliharaan(){
+  const data=JSON.parse(localStorage.getItem('pemeliharaan')||'[]');
+  const tbody=document.querySelector('#tabel2 tbody');
+  tbody.innerHTML='';
+  data.forEach((d,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${d.peran}</td><td>${d.catatan}</td><td>${d.tanggal}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function simpanAduan(){
+  const nama=document.getElementById('namaAduan').value;
+  const alamat=document.getElementById('alamatAduan').value;
+  const tglPinjam=document.getElementById('tglPinjam').value;
+  const tglAduan=document.getElementById('tglAduan').value;
+  const jenis=document.getElementById('jenisAduan').value;
+  const kerusakan=document.getElementById('kerusakan').value;
+  const lokasi=document.getElementById('lokasiAduan').value;
+  if(!nama||!tglAduan||!kerusakan){alert("Nama, tanggal aduan, dan kerusakan wajib diisi!");return;}
+  alert("Aduan berhasil disimpan!");
+  kembaliMenu();
+}
+
+function ajukanAnalisis(){
+  const nama=document.getElementById('namaBMN').value;
+  const kode=document.getElementById('kodeBMN').value;
+  const jenis=document.getElementById('jenisPemeliharaan').value;
+  if(!nama||!kode||!jenis){alert("Semua field wajib diisi!");return;}
+
+  const data=JSON.parse(localStorage.getItem('analisis')||'[]');
+  data.push({nama,kode,jenis});
+  localStorage.setItem('analisis',JSON.stringify(data));
+
+  tampilAnalisis();
+  alert("Data analisis tersimpan!");
+  kembaliMenu();
+}
+
+function tampilAnalisis(){
+  const data=JSON.parse(localStorage.getItem('analisis')||'[]');
+  const tbody=document.querySelector('#tabelAnalisis tbody');
+  tbody.innerHTML='';
+  data.forEach((d,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${i+1}</td><td>${d.kode}</td><td>${d.nama}</td><td>${d.jenis}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+tampilPemeliharaan();
+tampilAnalisis();
+</script>
+
+</body>
+</html>

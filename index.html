@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem BMN — Direktorat Metrologi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <style>
+    /* ==== Style Tambahan ==== */
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #f3f7fa;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      background: linear-gradient(to right, #00456d, #006c93);
+      color: white;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav h1 { font-size: 18px; margin: 0; }
+    nav button {
+      background: white;
+      color: #003366;
+      border: none;
+      padding: 6px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* ===== SLIDESHOW ===== */
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 25px auto;
+      max-width: 1150px;
+    }
+    .mySlides {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-position: center;
+      background-size: cover;
+      opacity: 0;
+      animation: fadeSlide 15s infinite;
+    }
+    .mySlides:nth-child(1) { animation-delay: 0s; }
+    .mySlides:nth-child(2) { animation-delay: 5s; }
+    .mySlides:nth-child(3) { animation-delay: 10s; }
+
+    @keyframes fadeSlide {
+      0%, 100% { opacity: 0; }
+      10%, 30% { opacity: 1; }
+      40%, 90% { opacity: 0; }
+    }
+
+    .slideshow-container::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 1;
+    }
+
+    .header-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      z-index: 2;
+      width: 90%;
+    }
+    .header-text h1 {
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+      margin: 0;
+    }
+    .header-text p {
+      font-size: 16px;
+      opacity: 0.85;
+      margin: 8px 0 14px;
+    }
+    .btn-start {
+      background-color: #003366;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .btn-start:hover { background-color: #004b8b; }
+
+    /* ===== SOP CARD GRID ===== */
+    .sop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 40px auto;
+      padding: 0 20px;
+      max-width: 1150px;
+    }
+    .sop-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .sop-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+    .sop-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      object-position: center 70%; /* geser tampilan gambar ke bawah */
+    }
+
+    /* Hanya untuk kartu tengah */
+.sop-card:nth-child(2) img {
+  object-position: center 40%; /* geser sedikit ke bawah */
+}
+    .sop-content {
+      padding: 15px 20px;
+    }
+    .sop-content h3 {
+      color: #003366;
+      margin-bottom: 8px;
+    }
+    .sop-content p {
+      color: #333;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .sop-content a {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 16px;
+      background: #003366;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .sop-content a:hover { background: #004b8b; }
+
+    footer {
+      text-align: center;
+      color: #777;
+      font-size: 13px;
+      padding: 20px 0;
+      margin-top: 40px;
+      border-top: 1px solid #ddd;
+    }
+
+    @media (max-width: 768px) {
+      .slideshow-container { height: 250px; }
+      .header-text h1 { font-size: 20px; }
+      .header-text p { font-size: 13px; }
+    }
+  </style>
+</head>
+
+<body onload="checkAuth()">
+  <nav>
+    <h1>Direktorat Metrologi — Sistem BMN</h1>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <div class="slideshow-container">
+    <div class="mySlides" style="background-image: url('index-fotoheader.png');"></div>
+    <div class="mySlides" style="background-image: url('index-fotoheader-2.png');"></div>
+    <div class="mySlides" style="background-image: url('index-fotoheader-3.png');"></div>
+    <div class="header-text">
+      <h1>Penerapan Standar Operasional Prosedur (SOP) Direktorat Metrologi</h1>
+      <p>Sistem terintegrasi untuk peminjaman, pemeliharaan, dan pengawasan aset negara.</p>
+      <button class="btn-start" onclick="location.href='main.html'">Mulai Sekarang</button>
+    </div>
+  </div>
+
+  <div class="sop-grid">
+    <div class="sop-card">
+      <img src="bmn-peminjaman.png" alt="Peminjaman BMN">
+      <div class="sop-content">
+        <h3>Peminjaman BMN</h3>
+        <p>Alur dan prosedur peminjaman aset negara oleh pegawai atau pihak lain, meliputi tahapan permohonan, verifikasi, persetujuan, dan pengembalian barang.</p>
+        <a href="peminjaman.html">A J U K A N</a>
+      </div>
+    </div>
+
+    <div class="sop-card">
+      <img src="bmn-pemeliharaan.png" alt="Pemeliharaan BMN">
+      <div class="sop-content">
+        <h3>Pemeliharaan BMN</h3>
+        <p>Mengatur jadwal perawatan berkala, pengecekan kondisi, dan tanggung jawab setiap unit kerja agar BMN tetap dalam kondisi optimal dan siap digunakan kapan pun dibutuhkan.</p>
+        <a href="pemeliharaan.html">A J U K A N</a>
+      </div>
+    </div>
+
+    <div class="sop-card">
+      <img src="bmn-pengawasan.png" alt="Pengawasan BMN">
+      <div class="sop-content">
+        <h3>Pengawasan & Pengendalian</h3>
+        <p>Meliputi proses monitoring, pelaporan kondisi, serta audit internal untuk memastikan pengelolaan aset berjalan transparan dan sesuai ketentuan yang berlaku.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2025 Direktorat Metrologi — Sistem BMN</footer>
+</body>
+</html>
+```
