@@ -1,146 +1,189 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Peminjaman BMN - Direktorat Metrologi</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background-color: #f7f9fc;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peminjaman BMN - Direktorat Metrologi</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f4f8fb;
+      margin: 0;
+      padding: 0;
+    }
 
-        header {
-            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
+    /* === HEADER === */
+    header {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
 
-        .btn-form {
-            display: inline-block;
-            background-color: #0077b6;
-            color: white;
-            padding: 10px 25px;
-            margin: 20px auto;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: 0.3s;
-        }
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+    }
 
-        .btn-form:hover {
-            background-color: #0096c7;
-        }
+    .btn-kembali {
+      background-color: #0077b6;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 600;
+    }
 
-        .flowchart-container {
-            margin: 40px auto;
-            width: 90%;
-            max-width: 1000px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 60px;
-        }
+    .btn-kembali:hover {
+      background-color: #0096c7;
+    }
 
-        .flow-section {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 40px;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease;
-        }
+    /* === BUTTON FORM === */
+    .btn-form {
+      display: inline-block;
+      background-color: #0077b6;
+      color: white;
+      padding: 12px 30px;
+      margin: 30px auto;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
 
-        .flow-section.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .btn-form:hover {
+      background-color: #0096c7;
+    }
 
-        .flow-box {
-            background-color: white;
-            border-radius: 10px;
-            border: 2px solid #0f2027;
-            padding: 20px 40px;
-            min-width: 180px;
-            text-align: center;
-            font-weight: bold;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
-        }
+    /* === CONTAINER === */
+    .flowchart-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 50px;
+      padding: 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
 
-        .flow-line {
-            width: 80px;
-            height: 2px;
-            background-color: #0f2027;
-        }
+    /* === BOX PEMINJAM & PENGELOLA === */
+    .flow-wrapper {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px;
+      width: 100%;
+      box-sizing: border-box;
+    }
 
-        h2 {
-            text-align: center;
-            color: #0f2027;
-            margin-bottom: 10px;
-        }
+    .flow-title {
+      text-align: center;
+      font-size: 22px;
+      color: #0f2027;
+      margin-bottom: 30px;
+      font-weight: bold;
+    }
 
-        h3 {
-            text-align: center;
-            color: #0077b6;
-            margin-top: 0;
-        }
-    </style>
+    /* === FLOW SECTION === */
+    .flow-section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      text-align: center;
+    }
+
+    .flow-box {
+      background: linear-gradient(to right, #0077b6, #0096c7);
+      color: white;
+      border-radius: 10px;
+      padding: 15px 30px;
+      font-weight: bold;
+      min-width: 180px;
+      text-decoration: none;
+      transition: 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+
+    .flow-box:hover {
+      background: linear-gradient(to right, #0096c7, #00b4d8);
+      transform: translateY(-2px);
+    }
+
+    /* === ARROW LINE === */
+    .flow-arrow {
+      display: inline-block;
+      width: 50px;
+      height: 2px;
+      background-color: #0f2027;
+      position: relative;
+    }
+
+    .flow-arrow::after {
+      content: '';
+      position: absolute;
+      right: -8px;
+      top: -4px;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 8px solid #0f2027;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 768px) {
+      .flow-section {
+        flex-direction: column;
+      }
+      .flow-arrow {
+        display: none;
+      }
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>Peminjaman Barang Milik Negara (BMN)</h1> <a href="index.html" class="btn-form">Kembali</a>
-    </header>
+  <header>
+    <h1>Peminjaman Barang Milik Negara (BMN)</h1>
+    <a href="index.html" class="btn-kembali">Kembali</a>
+  </header>
 
-    <div style="text-align: center;">
-        <a href="Formulir Peminjaman.html" class="btn-form">Masuk ke Formulir</a>
+  <div style="text-align:center;">
+    <a href="Formulir Peminjaman.html" class="btn-form">Masuk ke Formulir</a>
+  </div>
+
+  <div class="flowchart-container">
+
+    <!-- Bagian PEMINJAM -->
+    <div class="flow-wrapper">
+      <div class="flow-title">PEMINJAM</div>
+      <div class="flow-section">
+        <a href="pegawai-halpeminjam.html" class="flow-box">Pegawai</a>
+        <div class="flow-arrow"></div>
+        <a href="ketuatimlangsung-halpeminjam.html" class="flow-box">Ketua Tim / Atasan Langsung</a>
+      </div>
     </div>
 
-    <div class="flowchart-container">
-        <div>
-            <h1>PEMINJAM</h1>
-        </div>
-        <div class="flow-section">
-            <a href="pegawai-halpeminjam.html" class="flow-box">Pegawai</a>
-            <div class="flow-line"></div>
-             <a href="ketuatimlangsung-halpeminjam.html" class="flow-box">Ketua Tim / Atasan Langsung</a>
-        </div>
-
-        <div>
-            <h1>PENGELOLA BMN</h1>
-        </div>
-        <div class="flow-section">
-            <a href="pegawaipengelola-bmn.html" class="flow-box">Pegawai Pengelola BMN</a>
-            <div class="flow-line"></div>
-           <a href="KassubagTU.html" class="flow-box">Kasubbag TU</a>
-            <div class="flow-line"></div>
-           <a href="DirekturMetrologi.html" class="flow-box">Direktur Metrologi</a>
-        </div>
+    <!-- Bagian PENGELOLA -->
+    <div class="flow-wrapper">
+      <div class="flow-title">PENGELOLA BMN</div>
+      <div class="flow-section">
+        <a href="pegawaipengelola-bmn.html" class="flow-box">Pegawai Pengelola BMN</a>
+        <div class="flow-arrow"></div>
+        <a href="KassubagTU.html" class="flow-box">Kasubbag TU</a>
+        <div class="flow-arrow"></div>
+        <a href="DirekturMetrologi.html" class="flow-box">Direktur Metrologi</a>
+      </div>
     </div>
 
-    <script>
-        const sections = document.querySelectorAll('.flow-section');
-
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('show');
-                }
-            });
-        }, { threshold: 0.2 });
-
-        sections.forEach(section => observer.observe(section));
-    </script>
+  </div>
 
 </body>
 </html>
-```
-
-
-
-
