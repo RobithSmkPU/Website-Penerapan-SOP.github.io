@@ -2,185 +2,163 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SOP Pegawai - Peminjaman BMN</title>
+  <title>SOP - Pegawai Peminjaman BMN</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
   <style>
     body {
       font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(to right, #1e3c52, #2a4b5f, #355c72);
-      color: #f8f9fa;
+      background: linear-gradient(to right, #1c3b57, #2b5876);
+      color: #fff;
       margin: 0;
       padding: 0;
     }
-
     header {
-      background: #10222e;
-      color: white;
-      text-align: center;
-      padding: 20px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 15px 40px;
+      background: #0f273a;
     }
-
-    .btn-kembali {
-      background-color: #0077b6;
-      color: white;
-      padding: 10px 20px;
-      border-radius: 6px;
-      text-decoration: none;
-      transition: 0.3s;
-      font-weight: 600;
+    .btn-back {
+      background: #00b4d8;
+      color: #fff;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
     }
-
-    .btn-kembali:hover {
-      background-color: #0096c7;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 40px auto;
-      background-color: rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
-      padding: 30px 40px;
-      box-shadow: 0 4px 25px rgba(0,0,0,0.2);
-    }
-
     h2 {
-      color: #ffffff;
-      border-bottom: 3px solid #00b4d8;
-      display: inline-block;
-      padding-bottom: 5px;
-    }
-
-    .sop-box {
-      background-color: rgba(255, 255, 255, 0.15);
-      padding: 20px;
-      border-radius: 10px;
+      text-align: center;
       margin-top: 20px;
-      backdrop-filter: blur(6px);
     }
-
-    .sop-item {
+    .form-container {
+      max-width: 700px;
+      margin: 30px auto;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 20px 30px;
+      border-radius: 10px;
+    }
+    .form-group {
       margin-bottom: 20px;
     }
-
     label {
       font-weight: bold;
-      display: block;
-      margin-bottom: 6px;
     }
-
-    input[type="text"], input[type="number"] {
-      width: 100%;
-      padding: 8px;
-      border-radius: 6px;
+    input[type="text"] {
+      width: 120px;
+      padding: 6px;
+      border-radius: 5px;
       border: none;
-      outline: none;
-      margin-bottom: 12px;
-      font-size: 15px;
+      margin-right: 10px;
     }
-
-    .checkbox-group {
-      display: flex;
-      gap: 25px;
-      margin-top: 6px;
-    }
-
-    .checkbox-group label {
-      font-weight: normal;
-    }
-
     input[type="checkbox"] {
-      transform: scale(1.2);
-      margin-right: 6px;
+      margin-right: 5px;
     }
-
-    .btn-submit {
-      display: inline-block;
-      background-color: #00b4d8;
+    .btn-save {
+      background: #00b4d8;
       color: white;
       border: none;
-      padding: 12px 25px;
-      border-radius: 8px;
-      font-weight: bold;
+      padding: 10px 20px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: 0.3s;
     }
-
-    .btn-submit:hover {
-      background-color: #0096c7;
-      transform: translateY(-2px);
+    table {
+      width: 80%;
+      margin: 30px auto;
+      border-collapse: collapse;
+      background: rgba(255,255,255,0.1);
     }
-
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+      color: #fff;
+    }
+    th {
+      background: rgba(0, 180, 216, 0.6);
+    }
     footer {
       text-align: center;
-      padding: 20px;
-      color: #ddd;
-      font-size: 14px;
+      margin: 30px 0;
+      color: #ccc;
     }
   </style>
 </head>
 <body>
-
   <header>
-    <h1>SOP - Pegawai Peminjaman BMN</h1>
-    <a href="peminjaman.html" class="btn-kembali">Kembali</a>
+    <button class="btn-back" onclick="window.history.back()">Kembali</button>
   </header>
 
-  <div class="container">
-    <h2>Formulir Pengisian SOP</h2>
+  <h2>SOP - Pegawai Peminjaman BMN</h2>
+
+  <div class="form-container">
+    <h3>Formulir Pengisian SOP</h3>
     <p>Aktifitas > Pegawai Mengisi formulir untuk permohonan pinjaman pakai Barang Milik Negara (BMN)</p>
 
-    <div class="sop-box">
-      <div class="sop-item">
-        <label>a. Persyaratan > Disposisi Pimpinan</label>
-        <div class="checkbox-group">
-          <label><input type="checkbox" id="syarat-ada"> Ada</label>
-          <label><input type="checkbox" id="syarat-tidak"> Tidak Ada</label>
-        </div>
-      </div>
-
-      <div class="sop-item">
-        <label>b. Proses Durasi (max 10 Menit):</label>
-        <input type="number" id="durasi" placeholder="Masukkan durasi dalam menit...">
-      </div>
-
-      <div class="sop-item">
-        <label>c. Output:</label>
-        <p>Output > Formulir Permohonan Peminjaman BMN</p>
-        <div class="checkbox-group">
-          <label><input type="checkbox" id="output-ada"> Ada</label>
-          <label><input type="checkbox" id="output-tidak"> Tidak Ada</label>
-        </div>
-      </div>
-
-      <button class="btn-submit" onclick="kirimData()">Simpan SOP</button>
+    <div class="form-group">
+      <label>a. Persyaratan > Disposisi Pimpinan</label><br>
+      <input type="checkbox" id="syaratAda"> Ada
+      <input type="checkbox" id="syaratTidak"> Tidak Ada
     </div>
+
+    <div class="form-group">
+      <label>b. Proses Durasi (max 10 Menit):</label><br>
+      <input type="text" id="durasi" placeholder="Masukkan durasi..."> Menit
+    </div>
+
+    <div class="form-group">
+      <label>c. Output > Formulir Permohonan Peminjaman BMN</label><br>
+      <input type="checkbox" id="outputAda"> Ada
+      <input type="checkbox" id="outputTidak"> Tidak Ada
+    </div>
+
+    <button class="btn-save" onclick="simpanSOP()">Simpan SOP</button>
   </div>
 
-  <footer>
-    © 2025 Direktorat Metrologi
-  </footer>
+  <table id="tabelSOP" style="display:none;">
+    <thead>
+      <tr>
+        <th>No</th>
+        <th>Persyaratan (Disposisi Pimpinan)</th>
+        <th>Durasi (Menit)</th>
+        <th>Output (Formulir Permohonan)</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <footer>© 2025 Direktorat Metrologi</footer>
 
   <script>
-    function kirimData() {
-      const syaratAda = document.getElementById('syarat-ada').checked;
-      const syaratTidak = document.getElementById('syarat-tidak').checked;
-      const durasi = document.getElementById('durasi').value;
-      const outputAda = document.getElementById('output-ada').checked;
-      const outputTidak = document.getElementById('output-tidak').checked;
+    let dataSOP = [];
+    function simpanSOP() {
+      const syarat = document.getElementById('syaratAda').checked ? 'Ada' :
+                     document.getElementById('syaratTidak').checked ? 'Tidak Ada' : '-';
+      const durasi = document.getElementById('durasi').value || '-';
+      const output = document.getElementById('outputAda').checked ? 'Ada' :
+                     document.getElementById('outputTidak').checked ? 'Tidak Ada' : '-';
 
-      if (!durasi) {
-        alert('Isi durasi proses terlebih dahulu.');
-        return;
-      }
+      dataSOP.push({ syarat, durasi, output });
+      updateTabel();
+    }
 
-      alert(
-        `Data SOP berhasil disimpan!\n\nPersyaratan: ${syaratAda ? 'Ada' : syaratTidak ? 'Tidak Ada' : 'Belum Dipilih'}\nDurasi: ${durasi} menit\nOutput: ${outputAda ? 'Ada' : outputTidak ? 'Tidak Ada' : 'Belum Dipilih'}`
-      );
+    function updateTabel() {
+      const tabel = document.getElementById('tabelSOP');
+      const tbody = tabel.querySelector('tbody');
+      tbody.innerHTML = '';
+      tabel.style.display = 'table';
+
+      dataSOP.forEach((item, i) => {
+        const row = `<tr>
+          <td>${i + 1}</td>
+          <td>${item.syarat}</td>
+          <td>${item.durasi}</td>
+          <td>${item.output}</td>
+        </tr>`;
+        tbody.innerHTML += row;
+      });
     }
   </script>
-
 </body>
 </html>
-
-
-
