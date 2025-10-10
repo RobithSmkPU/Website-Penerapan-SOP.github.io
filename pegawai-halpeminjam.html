@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <title>SOP - Pegawai Peminjaman BMN</title>
   <link rel="stylesheet" href="style.css">
-  <script defer src="script.js"></script>
   <style>
     body {
       font-family: 'Segoe UI', sans-serif;
@@ -16,72 +15,88 @@
     header {
       display: flex;
       justify-content: flex-end;
-      align-items: center;
       padding: 15px 40px;
       background: #0f273a;
     }
     .btn-back {
       background: #00b4d8;
-      color: #fff;
-      padding: 8px 16px;
+      color: white;
       border: none;
+      padding: 8px 16px;
       border-radius: 8px;
       cursor: pointer;
     }
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
     h2 {
       text-align: center;
-      margin-top: 20px;
+      color: #fff;
     }
-    .form-container {
-      max-width: 700px;
-      margin: 30px auto;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 20px 30px;
-      border-radius: 10px;
-    }
-    .form-group {
-      margin-bottom: 20px;
+    h3 {
+      border-bottom: 2px solid #00b4d8;
+      display: inline-block;
+      padding-bottom: 4px;
+      margin-bottom: 15px;
     }
     label {
-      font-weight: bold;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
     }
-    input[type="text"] {
-      width: 120px;
-      padding: 6px;
-      border-radius: 5px;
-      border: none;
-      margin-right: 10px;
+    .form-section {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
     }
     input[type="checkbox"] {
+      margin-right: 6px;
+    }
+    input[type="text"] {
+      width: 80px;
+      padding: 5px;
+      border: none;
+      border-radius: 5px;
       margin-right: 5px;
     }
     .btn-save {
       background: #00b4d8;
-      color: white;
+      color: #fff;
       border: none;
       padding: 10px 20px;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
     }
     table {
-      width: 80%;
-      margin: 30px auto;
+      width: 100%;
       border-collapse: collapse;
+      margin-top: 25px;
       background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+      overflow: hidden;
     }
     th, td {
-      border: 1px solid #ccc;
+      border: 1px solid rgba(255,255,255,0.2);
       padding: 10px;
       text-align: center;
-      color: #fff;
     }
     th {
-      background: rgba(0, 180, 216, 0.6);
+      background: rgba(0, 180, 216, 0.7);
+      color: #fff;
+    }
+    td {
+      color: #fff;
     }
     footer {
       text-align: center;
-      margin: 30px 0;
       color: #ccc;
+      margin: 30px 0;
     }
   </style>
 </head>
@@ -90,48 +105,48 @@
     <button class="btn-back" onclick="window.history.back()">Kembali</button>
   </header>
 
-  <h2>SOP - Pegawai Peminjaman BMN</h2>
-
-  <div class="form-container">
+  <div class="container">
+    <h2>SOP - Pegawai Peminjaman BMN</h2>
     <h3>Formulir Pengisian SOP</h3>
     <p>Aktifitas > Pegawai Mengisi formulir untuk permohonan pinjaman pakai Barang Milik Negara (BMN)</p>
 
-    <div class="form-group">
-      <label>a. Persyaratan > Disposisi Pimpinan</label><br>
+    <div class="form-section">
+      <label>a. Persyaratan > Disposisi Pimpinan</label>
       <input type="checkbox" id="syaratAda"> Ada
       <input type="checkbox" id="syaratTidak"> Tidak Ada
     </div>
 
-    <div class="form-group">
-      <label>b. Proses Durasi (max 10 Menit):</label><br>
-      <input type="text" id="durasi" placeholder="Masukkan durasi..."> Menit
+    <div class="form-section">
+      <label>b. Proses Durasi (max 10 Menit):</label>
+      <input type="text" id="durasi" placeholder="Durasi..."> Menit
     </div>
 
-    <div class="form-group">
-      <label>c. Output > Formulir Permohonan Peminjaman BMN</label><br>
+    <div class="form-section">
+      <label>c. Output > Formulir Permohonan Peminjaman BMN</label>
       <input type="checkbox" id="outputAda"> Ada
       <input type="checkbox" id="outputTidak"> Tidak Ada
     </div>
 
     <button class="btn-save" onclick="simpanSOP()">Simpan SOP</button>
-  </div>
 
-  <table id="tabelSOP" style="display:none;">
-    <thead>
-      <tr>
-        <th>No</th>
-        <th>Persyaratan (Disposisi Pimpinan)</th>
-        <th>Durasi (Menit)</th>
-        <th>Output (Formulir Permohonan)</th>
-      </tr>
-    </thead>
-    <tbody></tbody>
-  </table>
+    <table id="tabelSOP" style="display:none;">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Persyaratan (Disposisi Pimpinan)</th>
+          <th>Durasi (Menit)</th>
+          <th>Output (Formulir Permohonan)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
 
   <footer>© 2025 Direktorat Metrologi</footer>
 
   <script>
     let dataSOP = [];
+
     function simpanSOP() {
       const syarat = document.getElementById('syaratAda').checked ? 'Ada' :
                      document.getElementById('syaratTidak').checked ? 'Tidak Ada' : '-';
