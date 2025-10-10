@@ -98,14 +98,25 @@
       text-align: center;
       color: #ccc;
       margin: 30px 0;
+
+    .header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* jarak antar teks dan tombol */
+  margin-left: auto; /* dorong ke kanan */
+}
+
     }
   </style>
 </head>
 <body>
-  <header>
+ <header>
+  <div class="header-right">
     <h2>SOP - Pegawai Peminjaman BMN</h2>
     <button class="btn-back" onclick="window.history.back()">Kembali</button>
-  </header>
+  </div>
+</header>
+
 
   <div class="container">
     <h3>Formulir Pengisian SOP</h3>
@@ -178,5 +189,6 @@
   </script>
 </body>
 </html>
+
 
 
